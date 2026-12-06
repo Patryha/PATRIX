@@ -40,8 +40,8 @@ cp .env.example .env && chmod 600 .env   # domeny i sekrety: openssl rand -base6
 scripts/preflight.sh                     # kontrola .env: puste i słabe sekrety, domeny z wzoru, spójność adresów, MFA
 scripts/deploy.sh pierwsze               # obrazy, baza, backend, seed (klucz publikowalny trafia do .env), sklep, Caddy, test HTTPS
 # konto właściciela bez hasła w historii powłoki: zaproszenie, hasło ustawiasz w przeglądarce
-docker compose exec backend npx medusa user -e wlasciciel@firma.pl --invite   # wypisuje token
-#   otwórz https://<API_DOMAIN>/app/invite?token=<token>, ustaw hasło, potem nadaj rolę:
+scripts/owner-invite.sh wlasciciel@firma.pl   # wypisuje link z tokenem (--hex: token szesnastkowo do przepisania z konsoli VNC)
+#   otwórz link, ustaw hasło, potem nadaj rolę:
 docker compose exec backend npx medusa exec ./src/scripts/grant-role.js wlasciciel@firma.pl owner
 #   po pierwszym logowaniu panel wymaga włączenia MFA (Profil → MFA), dopiero potem pokazuje dane
 ```
